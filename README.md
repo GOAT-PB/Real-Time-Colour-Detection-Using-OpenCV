@@ -1,84 +1,133 @@
-# Real-Time Colour Detection Using OpenCV
+# ChromaVision
 
-A Python-based computer vision project that detects yellow objects in real time using a webcam, HSV colour space and OpenCV. The system highlights detected colour regions with a green bounding box.
+### Real-Time Color Detection Using OpenCV and HSV Color Segmentation
+
+![Python](https://img.shields.io/badge/Python-3-blue) ![OpenCV](https://img.shields.io/badge/OpenCV-4.10-green) ![Computer Vision](https://img.shields.io/badge/Domain-Computer%20Vision-orange)
+
+## Overview
+
+ChromaVision is a webcam-based computer vision application that detects yellow regions in live video using HSV color thresholding and highlights the detected area with a green bounding box. It uses classical image processing rather than a trained machine learning model.
 
 ## Features
 
-- Real-time webcam capture
-- BGR to HSV colour space conversion
-- Colour detection using HSV thresholds
-- Binary mask generation
-- Automatic bounding box around detected yellow regions
-- Press `Q` to exit
+- Live webcam video processing
+- BGR to HSV color conversion
+- Configurable target color and hue tolerance
+- Binary color masking
+- Green bounding box visualization
+- Keyboard-controlled exit
 
-## Technologies Used
+## Technology Stack
 
-- Python 3.11
-- OpenCV
-- NumPy
-- Pillow
-- PyCharm
+| Technology | Purpose |
+|---|---|
+| Python | Application logic |
+| OpenCV 4.10.0.84 | Video capture, color conversion, masking and visualization |
+| NumPy 1.26.4 | HSV threshold arrays |
+| Pillow 10.4.0 | Bounding box extraction from the binary mask |
+
+## How It Works
+
+```mermaid
+flowchart TD
+    A[Webcam input] --> B[Capture video frame]
+    B --> C[Convert BGR to HSV]
+    C --> D[Calculate target color limits]
+    D --> E[Generate binary mask]
+    E --> F[Extract bounding box]
+    F --> G[Draw green rectangle if detected]
+    G --> H[Display frame]
+    H --> B
+```
+
+The default target is yellow, represented by `[0, 255, 255]` in BGR format. The utility function converts the target to HSV and calculates a hue tolerance of ±10, with saturation and value thresholds of 100–255. OpenCV generates a binary mask, and Pillow extracts a bounding box enclosing all matching pixels.
 
 ## Project Structure
 
 ```text
-ColourDetection/
-├── main.py
-├── util.py
-├── requirements.txt
-└── README.md
+ChromaVision/
+├── main.py           # Webcam capture and detection loop
+├── util.py           # HSV threshold calculation
+├── requirements.txt  # Dependencies
+└── README.md         # Documentation
 ```
 
 ## Installation
 
-Open a terminal in the project directory and install the dependencies:
+Open a terminal in the project directory. Rename `requirements(2).txt` to `requirements.txt` if necessary.
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
-
-Run the application:
 
 ```bash
 python main.py
 ```
 
-1. Allow the application to access your webcam.
+1. Allow webcam access if prompted.
 2. Place a yellow object in front of the camera.
-3. A green bounding box should appear around the detected colour region.
-4. Press `Q` to close the application.
+3. Observe the green bounding box around matching yellow regions.
+4. Press `Q` to exit while the video window is focused.
 
-## How It Works
+## Customization
 
-1. Capture frames from the webcam using OpenCV.
-2. Convert each frame from BGR to HSV colour space.
-3. Calculate the lower and upper HSV thresholds using `get_limits()`.
-4. Generate a binary mask using `cv2.inRange()`.
-5. Find the bounding box using Pillow.
-6. Draw a rectangle around the detected region and display the frame.
+The target color is defined in `main.py`:
 
-## Applications
+```python
+yellow = [0, 255, 255]  # BGR
+```
 
-- Colour-based object tracking
-- Industrial colour sorting prototypes
-- Robotics and automation
-- Computer vision learning
+Other target colors can be explored by changing this value. Colors near the HSV hue boundary, such as red, require wraparound-aware threshold handling that the current implementation does not provide.
 
-## Limitations
+## Potential Applications
 
-- Detection accuracy depends on lighting and camera quality.
-- The current implementation targets yellow objects.
-- Multiple yellow objects may be enclosed in a single bounding box.
+- Color-based object tracking prototypes
+- Industrial color sorting experiments
+- Robotics and computer vision education
+- Visual inspection prototypes
 
-## Future Improvements
+## Current Limitations
 
-- Support multiple colours simultaneously.
-- Add individual object detection using contours.
-- Add a colour selection interface.
-- Improve detection under varying lighting conditions.
+- Lighting and camera settings can affect detection.
+- Multiple matching regions are enclosed in one combined bounding box.
+- The current code does not handle failed webcam frame reads explicitly.
+- Hue wraparound is not handled.
+- No quantitative detection accuracy has been established.
 
-## Reference
+## Future Enhancements
 
-This educational project follows a [Python and OpenCV colour detection tutorial](https://www.youtube.com/watch?v=aFNDh5k3SjU).
+- Interactive HSV threshold controls
+- Multiple color detection
+- Individual contour-based bounding boxes
+- Webcam error handling
+- Video file input and recording
+
+## Developer
+
+**Praveen Balaji K**
+
+B.Tech – Artificial Intelligence and Data Science
+
+## Attribution
+
+If this implementation is adapted from an external tutorial or repository, retain the original author's credit and applicable license before publishing.
